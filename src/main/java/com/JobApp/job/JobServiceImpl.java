@@ -50,6 +50,8 @@ public class JobServiceImpl implements JobService{
 
     @Override
     public boolean deleteJobById(Long id) {
+        // Case 1: We can check it exist or not and if it exists then delete it
+        // Case 2: Below, you are fetching the complete entity just to check its existence.
         Optional<Job> job = jobRepository.findById(id);
         if (job.isPresent()) {
             jobRepository.deleteById(id);

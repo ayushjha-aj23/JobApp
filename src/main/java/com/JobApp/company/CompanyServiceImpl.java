@@ -7,6 +7,7 @@ import java.util.Optional;
 @Service
 public class CompanyServiceImpl implements CompanyService{
 
+    // Constructor Injection
     private final CompanyRepository companyRepository;
     public CompanyServiceImpl(CompanyRepository companyRepository) {
         this.companyRepository = companyRepository;
@@ -31,10 +32,12 @@ public class CompanyServiceImpl implements CompanyService{
     public boolean updateCompanyById(Long id, Company updatedCompany) {
         Optional<Company> companyOptional = companyRepository.findById(id);
         if (companyOptional.isPresent()) {
-            Company company = companyOptional.get();
+            Company company = companyOptional.get(); // Get the company
+
             company.setName(updatedCompany.getName());
             company.setDescription(updatedCompany.getDescription());
             company.setJobs(updatedCompany.getJobs());
+
             companyRepository.save(company);
             return true;
         }
@@ -43,6 +46,8 @@ public class CompanyServiceImpl implements CompanyService{
 
     @Override
     public boolean deleteCompanyById(Long id) {
+        // Case 1: We can also use findById with Optional, but it is not recommended approach just to check it exist or not
+        // Case 2: Here, you are only checking existence, not fetching the complete entity.
         if (companyRepository.existsById(id)) {
             companyRepository.deleteById(id);
             return true;

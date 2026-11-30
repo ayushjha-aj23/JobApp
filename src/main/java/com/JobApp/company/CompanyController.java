@@ -11,8 +11,7 @@ import java.util.List;
 @RequestMapping("/company")
 public class CompanyController {
 
-    private CompanyService companyService;
-
+    private final CompanyService companyService;
     public CompanyController(CompanyService companyService) {
         this.companyService = companyService;
     }
@@ -27,6 +26,7 @@ public class CompanyController {
     @GetMapping
     public ResponseEntity<?> getAllCompanies(){
         List<Company> companies = companyService.getAllCompanies();
+
         if (companies.isEmpty()) return new ResponseEntity<>("No Companies Found", HttpStatus.NOT_FOUND);
 
         return new ResponseEntity<>(companies, HttpStatus.OK);

@@ -30,6 +30,14 @@ public class Review {
     public Review() {
     }
 
+    public Review(Long id, String title, String description, double rating, Company company) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.rating = rating;
+        this.company = company;
+    }
+
     public Long getId() {
         return id;
     }

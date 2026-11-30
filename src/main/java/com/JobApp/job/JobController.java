@@ -11,7 +11,7 @@ import java.util.List;
 @RequestMapping("/jobs")
 public class JobController {
 
-    private JobService jobService;
+    private final JobService jobService;
 
     public JobController(JobService jobService) {
         this.jobService = jobService;
@@ -28,6 +28,7 @@ public class JobController {
     @GetMapping
     public ResponseEntity<?> getAllJobs(){
         List<Job> jobs = jobService.getAllJobs();
+
         if (jobs.isEmpty()) return new ResponseEntity<>("No Jobs Found", HttpStatus.NOT_FOUND);
 
         return new ResponseEntity<>(jobs, HttpStatus.OK);
